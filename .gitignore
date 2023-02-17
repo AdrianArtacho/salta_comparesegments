@@ -50,3 +50,18 @@ Thumbs.db
 
 # Exclude files from virtual environment
 .venv/
+
+# Exclude wip folder
+wip/
+
+# Exclude large input files
+input/*
+
+# Exclude large output files
+output/*
+
+# Leave out __pycache__
+__pycache__/*
+
+# Ignore all the contents of a folder, but keep empy folder structure
+!*.gitkeep
