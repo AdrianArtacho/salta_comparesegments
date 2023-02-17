@@ -4,4 +4,4 @@ Process the different cuts.
 
 ## Usage ##
 
-* Quick
+* Activate venv: `source .venv/bin/activate`
