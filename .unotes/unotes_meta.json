@@ -1,0 +1,33 @@
+{
+  "name": "",
+  "isOrdered": true,
+  "folders": {
+    "__pycache__": {
+      "name": "__pycache__",
+      "isOrdered": true,
+      "folders": {},
+      "files": {}
+    },
+    "input": {
+      "name": "input",
+      "isOrdered": true,
+      "folders": {},
+      "files": {}
+    },
+    "notebooks": {
+      "name": "notebooks",
+      "isOrdered": true,
+      "folders": {},
+      "files": {}
+    },
+    "output": {
+      "name": "output",
+      "isOrdered": true,
+      "folders": {},
+      "files": {}
+    }
+  },
+  "files": {
+    "README": 0
+  }
+}

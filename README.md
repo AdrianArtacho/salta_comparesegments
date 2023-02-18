@@ -1,7 +1,7 @@
-# Compare Segments #
+# Compare Segments
 
 Process the different cuts.
 
-## Usage ##
+## Usage
 
 * Activate venv: `source .venv/bin/activate`
