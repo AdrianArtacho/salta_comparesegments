@@ -7,7 +7,7 @@ import time
 
 faulthandler.enable()
 
-Browsing = False
+Browsing = True
 Plot_Frames = True
 Plot_Seconds = False
 framerate = 33 # default
