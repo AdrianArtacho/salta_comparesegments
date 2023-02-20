@@ -6,5 +6,3 @@ Process the different cuts.
 
 * Activate venv: `source .venv/bin/activate`
 * run main script: `python comparesegments.py`
-
-
