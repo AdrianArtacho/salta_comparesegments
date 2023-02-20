@@ -1,6 +1,7 @@
 import easygui
 import pandas as pd
 # import os
+from pathlib import Path
 import faulthandler
 import matplotlib.pyplot as pyplot
 import time
@@ -8,6 +9,7 @@ import time
 faulthandler.enable()
 
 Browsing = True
+Count_Total_Rows = False
 Plot_Frames = True
 Plot_Seconds = False
 framerate = 33 # default
@@ -54,7 +56,19 @@ list_integers.sort()
 print("List sorted:", list_integers)
 
 ## FINISH lIST WITH LAST FRAME
-frame_last = 8300  # last frame in the series. E.g. 8240
+if Count_Total_Rows:
+    ## First, we need to figure out how many rows were in the original file
+    import gui_lastframe
+    frame_last = gui_lastframe.main('')
+    if frame_last == None:
+        frame_last = True
+        #default value if the dialog is closed prematurely
+    print("Total number of frames in the original file is", frame_last, type(framerate))
+else:
+    frame_last = 4580
+    # frame_last = 8300  # last frame in the series. E.g. 8240
+    print("Asuming that the total number of frames is", frame_last)
+frame_last = int(frame_last)
 # list_frames = list_integers
 list_integers.append(frame_last)
 
@@ -82,7 +96,7 @@ if Plot_Frames:
         framerate = True
         #default value if the dialog is closed prematurely
     print("framerate is", framerate, type(framerate))
-    framerate_rounded = round(framerate, 0)
+    framerate_rounded = int(round(framerate, 0))
 
     pyplot.plot(frames, values)
     
@@ -106,7 +120,13 @@ if Plot_Frames:
     pyplot.xlabel(string_xlabel)
     pyplot.title('Cuts', fontdict=None, loc='center', pad=None)
     pyplot.yticks([])
-    pyplot.show()
+    # pyplot.show()
+    print("path_cutsb",path_cutsb)
+    # head, tail = os.path.split(path_cutsb)
+    # print("tail",tail)
+    stem_name = Path(path_cutsb).stem
+    print(stem_name)
+    pyplot.savefig('output/'+stem_name+'_segments.png')
 else:
     print("(Not printing frame plot)")
 
@@ -153,5 +173,6 @@ if Plot_Seconds:
     pyplot.title('Cuts (seconds)', fontdict=None, loc='center', pad=None)
     pyplot.yticks([])
     pyplot.show()
+    # pyplot.savefig('output/foo.png')
 else:
     print("(not showing secs plot)")
