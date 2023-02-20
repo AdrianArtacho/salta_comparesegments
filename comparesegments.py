@@ -5,19 +5,23 @@ from pathlib import Path
 import faulthandler
 import matplotlib.pyplot as pyplot
 import time
+import math
 
 faulthandler.enable()
 
+browse_warning = True
 Browsing = True
 Count_Total_Rows = False
 Plot_Frames = True
-Plot_Seconds = False
-framerate = 33 # default
+# Plot_Seconds = False
+# framerate = 33 # default
+custom_framerate = True # DEFAULT True
+length_in_seconds = 208 # Depending on the PIECE!!!
 
 # Dialog to choose cutsf.csv
 if Browsing:
     import gui_cuts
-    path_cutsf = gui_cuts.main('')
+    path_cutsf = gui_cuts.main(browse_warning)
     if path_cutsf == None:
         path_cutsf = True
         #default value if the dialog is closed prematurely
@@ -54,6 +58,11 @@ list_integers = [eval(i) for i in list_combined]
 list_integers.sort()
 # print(type(list_integers))
 print("List sorted:", list_integers)
+segments_up = len(list_integers)/2
+print("segments_up",segments_up)
+segments_estimate = math.ceil(segments_up)
+# print(math.ceil(4.2))
+print("number of segments:", segments_estimate)
 
 ## FINISH lIST WITH LAST FRAME
 if Count_Total_Rows:
@@ -63,7 +72,7 @@ if Count_Total_Rows:
     if frame_last == None:
         frame_last = True
         #default value if the dialog is closed prematurely
-    print("Total number of frames in the original file is", frame_last, type(framerate))
+    print("Total number of frames in the original file is", frame_last, type(frame_last))
 else:
     frame_last = 4580
     # frame_last = 8300  # last frame in the series. E.g. 8240
@@ -90,11 +99,17 @@ if Plot_Frames:
             value_count = value_count + 1
         frame_count = frame_count + 1
 
-    import gui_framerate
-    framerate = gui_framerate.main(frame_last)
-    if framerate == None:
-        framerate = True
-        #default value if the dialog is closed prematurely
+    if custom_framerate:
+        import gui_framerate
+        framerate = gui_framerate.main(frame_last)
+        if framerate == None:
+            framerate = True
+            #default value if the dialog is closed prematurely
+        # print("framerate is", framerate, type(framerate))
+        # framerate_rounded = int(round(framerate, 0))
+    else:
+        framerate = frame_last / length_in_seconds    
+        
     print("framerate is", framerate, type(framerate))
     framerate_rounded = int(round(framerate, 0))
 
@@ -118,8 +133,10 @@ if Plot_Frames:
     pyplot.ylabel(string_ylabel)
     string_xlabel = 'frames'
     pyplot.xlabel(string_xlabel)
-    pyplot.title('Cuts', fontdict=None, loc='center', pad=None)
+    pyplot.title('Estimated segments: '+str(segments_estimate), fontdict=None, loc='center', pad=None)
     pyplot.yticks([])
+    #adding text inside the plot
+    # pyplot.text(0, 0, 'Parabola $Y = x^2$', fontsize = 22)
     # pyplot.show()
     print("path_cutsb",path_cutsb)
     # head, tail = os.path.split(path_cutsb)
@@ -130,49 +147,3 @@ if Plot_Frames:
 else:
     print("(Not printing frame plot)")
 
-
-## PLOTS BASED ON SECONDS
-if Plot_Seconds:
-    # Convert list_integers to list_secs
-    import gui_framerate
-    framerate = gui_framerate.main(frame_last)
-    if framerate == None:
-        framerate = True
-        #default value if the dialog is closed prematurely
-    print("framerate is", framerate, type(framerate))
-    framerate_rounded = round(framerate, 0)
-
-    list_seconds = []
-    for i in list_integers:
-        list_seconds.append(round(i/framerate_rounded,2))
-    print(list_seconds)
-
-    ## CREATE plot lists (seconds)
-    secs_value = 1 # default absolute value. Default is |1| 
-    secs_count = 0 # starting frame
-    secs = []     # empty frames list
-    values = []     # empty values list
-    value_count = 0 # where to start counting the values in the list_integer...
-
-    while (secs_count < secs_last):
-        secs.append(secs_count)
-        if secs_count < list_integers[value_count]:
-            values.append(secs_value)
-        else:
-            secs_value = secs_value * -1
-            values.append(secs_value)
-            value_count = value_count + 1
-        secs_count = secs_count + 1
-
-    pyplot.plot(secs, values)
-    pyplot.axis([0, frame_last, -1.1, 1.1])
-    string_ylabel = 'Value range between '+str(secs_value)+' and '+str(secs_value*(-1))
-    pyplot.ylabel(string_ylabel)
-    string_xlabel = 'seconds'
-    pyplot.xlabel(string_xlabel)
-    pyplot.title('Cuts (seconds)', fontdict=None, loc='center', pad=None)
-    pyplot.yticks([])
-    pyplot.show()
-    # pyplot.savefig('output/foo.png')
-else:
-    print("(not showing secs plot)")

@@ -3,22 +3,17 @@ import easygui
 from easygui import *
 import sys
 
-def main(args):
-    # Boolean
-    # buttons = ["Transpose dataframe", "Do NOT transpose"]
-    # Value = boolbox("Would you like to transpose ROWS x COLS?", "Transpose", buttons)
-    # print(Value)
-    
-    # Messagebox
-    message = "Select the .CSV files (forward, backward) to import"
-    # title of the window
-    title = "Choose CUT files"
-    # text of the Ok button
-    ok_btn_txt = "Ok"
-    # creating a message box
-    output = msgbox(message, title, ok_btn_txt)
-    # printing the output
-    # print("User pressed  : " + output)
+def main(browse_warning):
+    if browse_warning:
+        # Messagebox
+        message = "Select the .CSV files (forward, backward) to import..."
+        title = "Choose CUT files"
+        ok_btn_txt = "Ok"
+        output = msgbox(message, title, ok_btn_txt)
+        # printing the output
+        # print("User pressed  : " + output)
+    else:
+       print("Select the .CSV files (forward, backward) to import...") 
 
     Value = easygui.fileopenbox()
     # print(Value)
