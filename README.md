@@ -4,5 +4,6 @@ Process the different cuts.
 
 ## Usage
 
-* Activate venv: `source .venv/bin/activate`
-* run main script: `python comparesegments.py`
+1. Activate venv: `source .venv/bin/activate`
+
+2. run main script: `python comparesegments.py`
