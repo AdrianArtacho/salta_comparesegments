@@ -8,7 +8,11 @@ Process the different cuts.
 
 1. Activate venv: `source .venv/bin/activate`
 
-2. run main script: `python comparesegments.py` (I think it is actually `comparesegments_fromTMM.py`)
+2. run main script: 
+   
+   ```python
+   python comparesegments_fromTMM.py
+   ```
 
 ---
 

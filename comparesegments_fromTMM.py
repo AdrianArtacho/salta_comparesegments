@@ -31,14 +31,38 @@ else:
     path_cutsf = '/Users/artacho/Documents/pythonsandbox/SALTA/comparesegments/input/Damiansolo_piped_trs/cutsf.csv'
 print("Cutsf file chosen:", path_cutsf)
 
+# quit()
 df1 = pd.read_csv(path_cutsf)
 # print(df1)
 
-if Browsing:
-    path_cutsb = easygui.fileopenbox()
-else:
-    path_cutsb = '/Users/artacho/Documents/pythonsandbox/SALTA/comparesegments/input/Damiansolo_piped_trs/cutsb.csv'
+splitting_cutsf = Path(path_cutsf)
+# splitting_name = splitting_cutsf.name
+# print("splitting_name", splitting_name)
+splitting_stem = splitting_cutsf.stem
+# print("splitting_stem", splitting_stem)
+
+new_stem_b = splitting_stem[:-1] + 'b.csv'
+# print("new_stem_b", new_stem_b)
+
+splitting_parts = list(splitting_cutsf.parts)
+# print("splitting_parts", splitting_parts)
+splitting_length = len(splitting_parts)-1
+# print("splitting_length", splitting_length)
+# print("splitting_parts11", splitting_parts[splitting_length])
+
+# Substitute the last part of the path
+splitting_parts[splitting_length] = new_stem_b
+path_cutsb = Path(*splitting_parts)
+
+
+
+# if Browsing:
+#     path_cutsb = easygui.fileopenbox()
+# else:
+#     path_cutsb = '/Users/artacho/Documents/pythonsandbox/SALTA/comparesegments/input/Damiansolo_piped_trs/cutsb.csv'
 print("Cutsb file chosen:", path_cutsb)
+
+# quit()
 
 df2 = pd.read_csv(path_cutsb)
 # print(df2)

@@ -2,20 +2,25 @@
 import easygui
 from easygui import *
 import sys
+import gui_abstractions.gui_choosefile as gui_choosefile
 
 def main(browse_warning):
     if browse_warning:
         # Messagebox
-        message = "Select the .CSV files (forward, backward) to import..."
-        title = "Choose CUT files"
+        message = "Select the .CSV file (...cutsf.csv) to import..."
+        title = "Choose CUTSF.CSV file"
         ok_btn_txt = "Ok"
         output = msgbox(message, title, ok_btn_txt)
         # printing the output
         # print("User pressed  : " + output)
     else:
-       print("Select the .CSV files (forward, backward) to import...") 
+       print("Select the .CSV file (...cutsf.csv) to import...") 
 
-    Value = easygui.fileopenbox()
+    
+    # Value = easygui.fileopenbox()
+    Value = gui_choosefile.main(["Cutsf/b folder", "input/", ".csv"])
+    print("Value returned:", Value)
+    # quit()
     # print(Value)
     return Value
 
