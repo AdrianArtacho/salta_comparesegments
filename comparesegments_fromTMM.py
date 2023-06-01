@@ -233,7 +233,7 @@ def main(*args):
         print("(Not printing frame plot)")
 
     gaplist = sorted_gaps(list_integers)
-    print("percentages:", gaplist)
+    # print("percentages:", gaplist)
 
     if Plot_horizontal == True:
         print("printing horizontal!")      
