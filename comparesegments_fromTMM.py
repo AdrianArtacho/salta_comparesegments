@@ -10,6 +10,40 @@ import matplotlib.pyplot as pyplot
 import time
 import math
 import sys
+import horizontal
+
+def sorted_gaps(list):
+    """ This function takes the sorted list of values,
+        of arbitrary length, and returns a list with the gaps between the values.
+    """
+    list.sort()
+    list_max = max(list)
+    print("max:", list_max)
+    list_min = 0    # I am asuming this
+
+    gap_list = []
+    previous_value = 0  # to start with
+    # accum_percents = 0
+    for n in list:
+        gap = n - previous_value
+        
+        
+        # gap_percent = (gap * 100)/list_max
+        # percent_rounded = round(gap_percent)
+        # print("n:", n, "gap:", gap, "gap_percent:", gap_percent, "rounded:", percent_rounded)
+        gap_list.append(gap)
+        
+        # accum_percents = accum_percents + gap_percent
+
+        previous_value = n
+        # new_n = n * 100 / list_max
+        # ioi = new_n - previous_value
+        # previous_value = ioi        # for the next loop cycle
+        # ioi_rounded = round(ioi)
+        # print("n:", n, "new_n:", new_n, "ioi:", ioi, "rounded:", ioi_rounded)
+        # percentages_list.append(ioi_rounded)
+    return gap_list
+
 
 def main(*args):
     """ It combines forward and backward cuts,
@@ -22,19 +56,25 @@ def main(*args):
     Browsing = True
     Count_Total_Rows = False
     Plot_Frames = True
+    Plot_horizontal = True
+    return_gaps = False
     # Plot_Seconds = False
     # framerate = 33 # default
     custom_framerate = True # DEFAULT True
     length_in_seconds = 208 # Depending on the PIECE!!!
     ##-----------
 
-    if len(args) == 0:  # Meaning, it was run from the terminal
+
+    print("args:", args)
+    if len(args) <= 1:  # Meaning, it was run from the terminal
         print("run from terminal!")
     else:
         print("called from another script!")
         Browsing = False
         custom_framerate = False
         length_in_seconds = float(args[1])
+        Plot_horizontal = True     # will be plotted in the end
+        return_gaps = False
 
     # Dialog to choose cutsf.csv
     if Browsing:
@@ -92,6 +132,7 @@ def main(*args):
     list2 = columns2.to_list()
 
     list_combined = list1 + list2
+    # print("list_combined", list_combined)
 
     ## CAST VALUES AS INTEGERS
     list_integers = [eval(i) for i in list_combined]
@@ -100,6 +141,7 @@ def main(*args):
     list_integers.sort()
     # print(type(list_integers))
     print("List sorted:", list_integers)
+    # print("list_integers", list_integers)
     segments_up = len(list_integers)/2
     print("segments_up",segments_up)
     segments_estimate = math.ceil(segments_up)
@@ -175,7 +217,8 @@ def main(*args):
         pyplot.ylabel(string_ylabel)
         string_xlabel = 'frames'
         pyplot.xlabel(string_xlabel)
-        pyplot.title('Estimated segments: '+str(segments_estimate), fontdict=None, loc='center', pad=None)
+        pyplot.title('Estimated segments: '+str(segments_estimate), 
+                     fontdict=None, loc='center', pad=None)
         pyplot.yticks([])
         #adding text inside the plot
         # pyplot.text(0, 0, 'Parabola $Y = x^2$', fontsize = 22)
@@ -188,6 +231,21 @@ def main(*args):
         pyplot.savefig('output/'+stem_name+'_segments.png')
     else:
         print("(Not printing frame plot)")
+
+    gaplist = sorted_gaps(list_integers)
+    print("percentages:", gaplist)
+
+    if Plot_horizontal == True:
+        print("printing horizontal!")      
+        horizontal.main('list',     # list / dictionary
+                        gaplist,    # list with the gap values
+                        False,      # show horizontal plot
+                        True,       # save horizontal plot as .png 
+                        stem_name)  # for the plot .png file
+
+    if return_gaps == True:
+        print("returning gaps!")
+        return gaplist
 
 if __name__ == '__main__':
     main(sys.argv)
