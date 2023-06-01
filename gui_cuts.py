@@ -18,7 +18,7 @@ def main(browse_warning):
 
     
     # Value = easygui.fileopenbox()
-    Value = gui_choosefile.main(["Cutsf/b folder", "input/", ".csv"])
+    Value = gui_choosefile.main(["Cutsf/b folder", "input", "f.csv"])
     print("Value returned:", Value)
     # quit()
     # print(Value)
