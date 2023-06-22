@@ -1,7 +1,7 @@
 """ comparesegments_fromTMM.py
 """
 
-# import easygui
+from easygui import *
 import pandas as pd
 # import os
 from pathlib import Path
@@ -56,6 +56,7 @@ def main(*args):
     Browsing = True
     Count_Total_Rows = False
     Plot_Frames = True
+    horizontal_warning = True
     Plot_horizontal = True
     return_gaps = False
     # Plot_Seconds = False
@@ -227,16 +228,29 @@ def main(*args):
         # head, tail = os.path.split(path_cutsb)
         # print("tail",tail)
         stem_name = Path(path_cutsb).stem
-        print(stem_name)
-        pyplot.savefig('output/'+stem_name+'_segments.png')
+        frame_plot_filename = 'output/'+stem_name+'_segments.png'
+        print('creating frame plot at:') 
+        print(frame_plot_filename)
+        pyplot.savefig(frame_plot_filename)
     else:
         print("(Not printing frame plot)")
 
     gaplist = sorted_gaps(list_integers)
     # print("percentages:", gaplist)
 
+    if horizontal_warning:
+        user_confirmation = ynbox("Do you wish to generate a horizontal plot?", # message
+                                "Horizontal plot (Y/N)")      # title
+
+    if user_confirmation:
+        # print("user confirms")
+        Plot_horizontal = True
+    else:
+        print("Cancelling the generation of horizontal plot.")
+        Plot_horizontal =  False
+
     if Plot_horizontal == True:
-        print("printing horizontal!")      
+        print("generating horizontal plot:", "output/"+stem_name+"_horizontal.png")      
         horizontal.main('list',     # list / dictionary
                         gaplist,    # list with the gap values
                         False,      # show horizontal plot

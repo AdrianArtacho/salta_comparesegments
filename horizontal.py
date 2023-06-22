@@ -2,6 +2,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import gui_abstractions.gui_choosefile as gui_choosefile
 import sys
+# from easygui import *
 
 #--------variables
 show_plot = True
@@ -13,7 +14,7 @@ def main(*args):
         gaplist,        # Values
         False,          # Show?
         True,           # Save?
-        stem_name)
+        stem_name
     """
     # Value = gui_choosefile.main(["Cutsf/b folder", "input", "f.csv"])
     # print("Value returned:", Value)
@@ -24,12 +25,16 @@ def main(*args):
         show_plot = args[2]
         save_plot = args[3]
         stem_name = args[4]
+        # horizontal_warning = args[5]
     elif args[0] == 'dictionary':
         # print("args:", args)
         results = args[1]
         show_plot = args[2]
         save_plot = args[3]
         stem_name = args[4]
+        # horizontal_warning = args[5]
+
+
     # results = {'Abbey': [16, 56, 4,0, 24, 89]}
     # quit()
 
@@ -79,7 +84,9 @@ def main(*args):
     ax.axis('off')
 
     if save_plot:
-        plt.savefig('output/'+stem_name+'_horizont.png', transparent=True)
+        saveplot_path = 'output/'+stem_name+'_horizont.png'
+        plt.savefig(saveplot_path, transparent=True)
+        print('horizontal plot saved in:', saveplot_path)
     if show_plot:
         plt.show()
 

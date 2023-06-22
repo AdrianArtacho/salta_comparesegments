@@ -7,7 +7,7 @@ import gui_abstractions.gui_choosefile as gui_choosefile
 def main(browse_warning):
     if browse_warning:
         # Messagebox
-        message = "Select the .CSV file (...cutsf.csv) to import..."
+        message = "Select the .CSV file (..._cutsf.csv) to import."
         title = "Choose CUTSF.CSV file"
         ok_btn_txt = "Ok"
         output = msgbox(message, title, ok_btn_txt)
