@@ -20,11 +20,13 @@ Process the different cuts.
    - press `TAB` to see all selectable files appear in the dialog
    - click on one
 
-4. A segment graph will be generated:
+4. An intermediate `.csv` file will be generated in the folder `inter/`, using the combined, sorted cut values with arbitrary binary values 1/-1.
+
+5. A segment graph will be generated:
 
    ![segments_plot.png](images/segments_plot.png)
 
-5. Answer the horizontal plot dialog (Y/N). If yes, a horizontal plot will be generated:
+6. Answer the horizontal plot dialog (Y/N). If yes, a horizontal plot will be generated:
 
    ![horizontal_plot](images/horizontal_plot.png)
 
