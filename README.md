@@ -30,6 +30,34 @@ Process the different cuts.
 
 ---
 
+### Manual data entry
+
+You may use the script `manual_timing.py` to process manually entered segments (stored in the `input/timings/` folder) and generate a horizontal plot.
+
+1. Launch script
+
+   ```shell
+   python manual_tyming.py
+   ```
+
+2. Hit `TAB` to view the available files in `input/timings/`
+
+3. Select one, and click enter.
+
+#### Manual data format
+
+Here is an example of a manually entered data file (`.txt`):
+
+```verbatim
+0:00 setting up
+0:25 music starts
+1:09 to the floor
+1:18 turn
+1:26 sitting 
+```
+
+---
+
 ## Installation
 
 Create .venv:
