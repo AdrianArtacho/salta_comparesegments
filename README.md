@@ -75,4 +75,6 @@ pip install -r requirements.txt
 
 ---
 
-### ERROR logs
+### To-Do
+
+- Number of seconds should be automatized!

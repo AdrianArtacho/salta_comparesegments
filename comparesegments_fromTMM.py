@@ -96,13 +96,13 @@ def main(*args):
     # splitting_name = splitting_cutsf.name
     # print("splitting_name", splitting_name)
     splitting_stem = splitting_cutsf.stem
-    # print("splitting_stem", splitting_stem)
+    # print("splitting_stem", splitting_stem) #
 
     new_stem_b = splitting_stem[:-1] + 'b.csv'
-    # print("new_stem_b", new_stem_b)
+    # print("new_stem_b", new_stem_b)         #
 
     splitting_parts = list(splitting_cutsf.parts)
-    # print("splitting_parts", splitting_parts)
+    # print("splitting_parts", splitting_parts)   #
     splitting_length = len(splitting_parts)-1
     # print("splitting_length", splitting_length)
     # print("splitting_parts11", splitting_parts[splitting_length])
@@ -197,6 +197,11 @@ def main(*args):
             
         print("framerate is", framerate, type(framerate))
         framerate_rounded = int(round(framerate, 0))
+
+        # print("frames:", frames)
+        # print("values:", values)
+        import intermediate
+        intermediate.main(frames, values, splitting_stem)
 
         pyplot.plot(frames, values)
         
