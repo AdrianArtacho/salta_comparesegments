@@ -20,6 +20,16 @@ Process the different cuts.
    - press `TAB` to see all selectable files appear in the dialog
    - click on one
 
+4. You'll be asked to find the original file, in order to count the frames.
+
+5. You will be asked how long the source sequence is, to calculate framerate.
+
+6. A JSON exchange file will be generated.
+
+---
+
+## USAGE (old, needs to be fixed)
+
 4. An intermediate `.csv` file will be generated in the folder `inter/`, using the combined, sorted cut values with arbitrary binary values 1/-1.
 
 5. A segment graph will be generated:

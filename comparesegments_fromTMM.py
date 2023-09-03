@@ -88,42 +88,56 @@ def main(*args):
         path_cutsf = args[0]
     print("Cutsf file chosen:", path_cutsf)
 
-    # quit()
     df1 = pd.read_csv(path_cutsf)
-    # print(df1)
 
+    # Extracting source_name from path stem
     splitting_cutsf = Path(path_cutsf)
-    # splitting_name = splitting_cutsf.name
-    # print("splitting_name", splitting_name)
     splitting_stem = splitting_cutsf.stem
-    # print("splitting_stem", splitting_stem) #
+    source_name = splitting_stem[:-1]
 
+    # Finding the name for the cutsb file
     new_stem_b = splitting_stem[:-1] + 'b.csv'
-    # print("new_stem_b", new_stem_b)         #
-
     splitting_parts = list(splitting_cutsf.parts)
-    # print("splitting_parts", splitting_parts)   #
     splitting_length = len(splitting_parts)-1
-    # print("splitting_length", splitting_length)
-    # print("splitting_parts11", splitting_parts[splitting_length])
 
     # Substitute the last part of the path
     splitting_parts[splitting_length] = new_stem_b
     path_cutsb = Path(*splitting_parts)
 
-
-
-    # if Browsing:
-    #     path_cutsb = easygui.fileopenbox()
-    # else:
-    #     path_cutsb = '/Users/artacho/Documents/pythonsandbox/SALTA/comparesegments/input/Damiansolo_piped_trs/cutsb.csv'
     print("Cutsb file chosen:", path_cutsb)
 
-    # quit()
-
+    # Read 'cutsb' onto a dataframe
     df2 = pd.read_csv(path_cutsb)
-    # print(df2)
+    
+    ## Figure out how many frames were in the original file
+    # import gui_lastframe
+    # frame_last = gui_lastframe.main('')
+    # if frame_last == None:
+    #     frame_last = True
+    #     #default value if the dialog is closed prematurely
+    # print("Total number of frames in the original file is", frame_last, type(frame_last))
 
+    # list_frames = list_integers
+    # list_integers.append(frame_last)
+
+    import gui_abstractions.gui_lastframe as gui_lastframe
+    highest_frame = gui_lastframe.main('whatever')  # E.g. 8247
+    
+    import gui_abstractions.gui_framerate as gui_framerate
+    (length_seconds, source_framerate, framerate_rounded) = gui_framerate.main(highest_frame)
+    print("source_framerate", source_framerate)
+    print("length_seconds", length_seconds)
+    print("framerate_rounded", framerate_rounded)   # E.g. 30 (Mediapipe)
+
+    ##---- Export values as DICT
+    import json_cuts
+    json_cuts.main(df1, df2, source_name, highest_frame, framerate_rounded, length_seconds)
+    exit()
+
+    ## TODO: This part was ill-conceived from the beginning. 
+    ## The new (tuples) approach should yield better results, 
+    ## and besides, now offers JSON file that can be exchanged 
+    ## accross the SALTA environment.
 
     ## COMBINING LISTS
     columns1 = df1.columns
@@ -133,26 +147,22 @@ def main(*args):
     list2 = columns2.to_list()
 
     list_combined = list1 + list2
-    # print("list_combined", list_combined)
 
     ## CAST VALUES AS INTEGERS
     list_integers = [eval(i) for i in list_combined]
 
     ## SORT VALUES
     list_integers.sort()
-    # print(type(list_integers))
     print("List sorted:", list_integers)
-    # print("list_integers", list_integers)
     segments_up = len(list_integers)/2
     print("segments_up",segments_up)
-    segments_estimate = math.ceil(segments_up)
-    # print(math.ceil(4.2))
+    segments_estimate = math.ceil(segments_up)###
     print("number of segments:", segments_estimate)
 
     ## FINISH lIST WITH LAST FRAME
     if Count_Total_Rows:
         ## First, we need to figure out how many rows were in the original file
-        import gui_lastframe
+        import gui_abstractions.gui_lastframe as gui_lastframe
         frame_last = gui_lastframe.main('')
         if frame_last == None:
             frame_last = True
@@ -185,7 +195,7 @@ def main(*args):
             frame_count = frame_count + 1
 
         if custom_framerate:
-            import gui_framerate
+            import gui_abstractions.gui_framerate as gui_framerate
             framerate = gui_framerate.main(frame_last)
             if framerate == None:
                 framerate = True
