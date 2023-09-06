@@ -58,6 +58,7 @@ wip/
 input/*
 output/*
 inter/*
+json/*
 
 # Leave out __pycache__
 __pycache__/*
