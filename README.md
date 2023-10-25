@@ -49,7 +49,7 @@ You may use the script `manual_timing.py` to process manually entered segments (
 1. Launch script
    
    ```shell
-   python manual_tyming.py
+   python manual_timing.py
    ```
 
 2. Hit `TAB` to view the available files in `input/timings/`
@@ -90,3 +90,21 @@ pip install -r requirements.txt
 ### To-Do
 
 - Number of seconds should be automatized!
+
+---
+
+### IndexError
+
+I encounter this new error:
+
+```python
+File "/Users/artacho/Work/Dissertation/CODE/salta/comparesegments/json_cuts.py", line 57, in main
+    dropped_backwardcuts.append(df2_list[item_list2])
+File "/Users/artacho/Work/Dissertation/CODE/salta/comparesegments/json_cuts.py", line 57, in main
+    dropped_backwardcuts.append(df2_list[item_list2])
+IndexError: list index out of range
+```
+
+Fixing it:
+
+> I added a condition, only to process stuff if the ranges exist...
