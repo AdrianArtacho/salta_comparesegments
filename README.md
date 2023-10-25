@@ -9,13 +9,13 @@ Process the different cuts.
 1. Activate venv: `source .venv/bin/activate`
 
 2. run main script:
-
+   
    ```python
    python comparesegments_fromTMM.py
    ```
 
 3. Select `cutsf.csv` file: press ok on the info dialog
-
+   
    - press ok on the info dialog
    - press `TAB` to see all selectable files appear in the dialog
    - click on one
@@ -33,11 +33,11 @@ Process the different cuts.
 4. An intermediate `.csv` file will be generated in the folder `inter/`, using the combined, sorted cut values with arbitrary binary values 1/-1.
 
 5. A segment graph will be generated:
-
+   
    ![segments_plot.png](images/segments_plot.png)
 
 6. Answer the horizontal plot dialog (Y/N). If yes, a horizontal plot will be generated:
-
+   
    ![horizontal_plot](images/horizontal_plot.png)
 
 ---
@@ -47,7 +47,7 @@ Process the different cuts.
 You may use the script `manual_timing.py` to process manually entered segments (stored in the `input/timings/` folder) and generate a horizontal plot.
 
 1. Launch script
-
+   
    ```shell
    python manual_tyming.py
    ```
