@@ -12,6 +12,8 @@ import math
 import sys
 import horizontal
 
+verbose = True
+
 def sorted_gaps(list):
     """ This function takes the sorted list of values,
         of arbitrary length, and returns a list with the gaps between the values.
@@ -68,19 +70,19 @@ def main(*args):
 
     # print("args:", args, len(args[0]))
     parsed_args_list = args[0]
-    print(parsed_args_list)
+    if verbose:
+        print(parsed_args_list)
 
 
     # This gets rid of the first element of the list if it is the script name itself (e.g. when typing it in the terminal)
     if parsed_args_list and parsed_args_list[0] == 'comparesegments_cmd.py':
         parsed_args_list.pop(0)
 
-    print("parsed_args_list:", parsed_args_list)
-    print(len(parsed_args_list))
+    if verbose:
+        print("parsed_args_list:", parsed_args_list)
+        print(len(parsed_args_list))
+        print("(original arguments list)", args)
 
-    print("(original arguments list)", args)
-
-    # exit()
     if len(args[0]) <= 1:  # Meaning, it was run from the terminal, with no additional arguments
         print("run from terminal!")
         Browsing = True
@@ -92,7 +94,8 @@ def main(*args):
         # Plot_horizontal = True     # will be plotted in the end   AAB
         # return_gaps = False   AAB
 
-    print("Browsing:", Browsing)
+    if verbose:
+        print("Browsing:", Browsing)
     
     # Dialog to choose cutsf.csv
     if Browsing:
@@ -104,69 +107,94 @@ def main(*args):
             #default value if the dialog is closed prematurely
     else:
         path_cutsf = parsed_args_list[0]
-    print("Cutsf file chosen:", path_cutsf)
-
-    # exit()
-    df1 = pd.read_csv(path_cutsf)
-    print(df1.head())
     
-
-    # Extracting source_name from path stem
-    splitting_cutsf = Path(path_cutsf)
-    splitting_stem = splitting_cutsf.stem
-    source_name = splitting_stem[:-1]
-    print("source_name:", source_name)
-    
-    # Finding the name for the cutsb file
-    new_stem_b = splitting_stem[:-1] + 'b.csv'
-    splitting_parts = list(splitting_cutsf.parts)
-    splitting_length = len(splitting_parts)-1
+    if verbose:
+        print("Cutsf file chosen:", path_cutsf)
 
     
-    # Substitute the last part of the path
-    splitting_parts[splitting_length] = new_stem_b
-    path_cutsb = Path(*splitting_parts)
+    # df1 = pd.read_csv(path_cutsf)
 
-    print("Cutsb file chosen:", path_cutsb)
-    
-    # Read 'cutsb' onto a dataframe
-    df2 = pd.read_csv(path_cutsb)
-    
-    ## Figure out how many frames were in the original file
-    # import gui_lastframe
-    # frame_last = gui_lastframe.main('')
-    # if frame_last == None:
-    #     frame_last = True
-    #     #default value if the dialog is closed prematurely
-    # print("Total number of frames in the original file is", frame_last, type(frame_last))
+    try:
+        df1 = pd.read_csv(path_cutsf)
+        # if df1.empty:
+        #     print("The CSV file is empty.")
+        # else:
+        #     print("The CSV file has data.")
 
-    # list_frames = list_integers
-    # list_integers.append(frame_last)
+        if df1.columns.size == 0:
+            print("The CSV file has no columns.")
+        else:
+            # The DataFrame has columns (and possibly data)
+            print("The CSV file has columns.")
+
+            if verbose:
+                print(df1.head())
+
+            # Extracting source_name from path stem
+            splitting_cutsf = Path(path_cutsf)
+            splitting_stem = splitting_cutsf.stem
+            source_name = splitting_stem[:-1]
+            print("source_name:", source_name)
+            
+            # Finding the name for the cutsb file
+            new_stem_b = splitting_stem[:-1] + 'b.csv'
+            splitting_parts = list(splitting_cutsf.parts)
+            splitting_length = len(splitting_parts)-1
+
+            
+            # Substitute the last part of the path
+            splitting_parts[splitting_length] = new_stem_b
+            path_cutsb = Path(*splitting_parts)
+
+            print("Cutsb file chosen:", path_cutsb)
+            
+            # try:
+            #     df1 = pd.read_csv(path_cutsf)
+            #     if df1.empty:
+            #         print("The CSV file is empty.")
+            #     else:
+            #         print("The CSV file has data.")
 
 
-    if Browsing:
-        import gui_abstractions.gui_lastframe as gui_lastframe
-        highest_frame = gui_lastframe.main('whatever')  # E.g. 8247
-    else:
-        highest_frame = int(parsed_args_list[1])
-        
-    print("highest_frame:", highest_frame)
-    
-    if Browsing:
-        import gui_abstractions.gui_framerate as gui_framerate
-        (length_seconds, source_framerate, framerate_rounded) = gui_framerate.main(highest_frame)
-    else:
-        length_seconds = float(parsed_args_list[2])
-        source_framerate = float(parsed_args_list[3])
-        framerate_rounded = float(parsed_args_list[4])
 
-    print("source_framerate", source_framerate)
-    print("length_seconds", length_seconds)
-    print("framerate_rounded", framerate_rounded)   # E.g. 30 (Mediapipe)
+            # Read 'cutsb' onto a dataframe
+            df2 = pd.read_csv(path_cutsb)
+            if df2.columns.size == 0:
+                print("The CSV2 file has no columns.")
+            else:
+                # The DataFrame has columns (and possibly data)
+                print("The CSV2 file has columns.")
 
-    ##---- Export values as DICT
-    import json_cuts
-    json_cuts.main(df1, df2, source_name, highest_frame, framerate_rounded, length_seconds)
+                if Browsing:
+                    import gui_abstractions.gui_lastframe as gui_lastframe
+                    highest_frame = gui_lastframe.main('whatever')  # E.g. 8247
+                else:
+                    highest_frame = int(parsed_args_list[1])
+
+                if verbose:    
+                    print("highest_frame:", highest_frame)
+                
+                if Browsing:
+                    import gui_abstractions.gui_framerate as gui_framerate
+                    (length_seconds, source_framerate, framerate_rounded) = gui_framerate.main(highest_frame)
+                else:
+                    length_seconds = float(parsed_args_list[2])
+                    source_framerate = float(parsed_args_list[3])
+                    framerate_rounded = float(parsed_args_list[4])
+
+                if verbose:
+                    print("source_framerate", source_framerate)
+                    print("length_seconds", length_seconds)
+                    print("framerate_rounded", framerate_rounded)   # E.g. 30 (Mediapipe)
+
+                ##---- Export values as DICT
+                import json_cuts
+                json_cuts.main(df1, df2, source_name, highest_frame, framerate_rounded, length_seconds)
+
+    except pd.errors.EmptyDataError:
+        print("No data in CSV file.")
+    except FileNotFoundError:
+        print("CSV file not found.")
 
     return "done!"
 
