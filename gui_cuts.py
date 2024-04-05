@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 import easygui
 from easygui import *
-import sys
+# import sys
 import gui_abstractions.gui_choosefile as gui_choosefile
 import gui_abstractions.gui_menu as gui_menu
 
@@ -17,7 +17,7 @@ def main(browse_warning):
     else:
        print("Select the .CSV file (...cutsf.csv) to import...") 
 
-
+    # exit()
     # Select input path
     input_path_options = ['input', '../tmm2python/TMMMatlabCode/MotionSegmentation/OUTPUT']
     input_path = gui_menu.main(input_path_options, 
@@ -36,4 +36,5 @@ def main(browse_warning):
 
 
 if __name__ == '__main__':
-    main(sys.argv)
+    browse_warning = False
+    main(browse_warning)

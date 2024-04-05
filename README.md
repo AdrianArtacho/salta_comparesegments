@@ -6,7 +6,11 @@ Process the different cuts.
 
 ## Usage
 
-1. Activate venv: `source .venv/bin/activate`
+1. Activate venv:
+   
+   ```shell
+   source .venv/bin/activate
+   ```
 
 2. run main script:
    
@@ -20,11 +24,43 @@ Process the different cuts.
    - press `TAB` to see all selectable files appear in the dialog
    - click on one
 
-4. You'll be asked to find the original file, in order to count the frames.
+4. You'll be asked to find the original file (`.csv`), in order to count the frames.
 
 5. You will be asked how long the source sequence is, to calculate framerate.
 
 6. A JSON exchange file will be generated.
+
+---
+
+## Batch processing of files
+
+The updated version of the script (`comparesegments_cmd.py`) can distinguish between being called just as a function (*Browsing = True*) in which case it will ask in sequence for the necessary paths and infos, or being called by another script. In this second case, these are the required arguments:
+
+```shell
+# Arguments:
+[0] <forward_cuts_file> 
+[1] <highest_frame> 
+[2] <length_seconds> 
+[3] <source_framerate>
+[4] <framerate_rounded>
+
+# Example:
+python comparesegments_cmd.py input/exp5_crop-L_S16_ts_cutsf.csv 4068 136.0 29.91176470588235 30 
+```
+
+You may process a bunch of `cutsf.csv` and  `cutsb.csv` by using the batch command:
+
+```shell
+python BATCH.py
+```
+
+1. Choose a file in the folder that will be parsed for cuts files
+
+2. Browse to the original .csv file, to extract highest frame
+
+3. set the length of the sequence
+
+The resulting .json files will be exported to the `json/` folder!
 
 ---
 
