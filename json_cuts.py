@@ -10,7 +10,10 @@ Returns:
 """
 import json 
 
-def main(df1, df2, source_name, highest_frame, framerate, length_seconds):
+def main(df1, df2, source_name, highest_frame, framerate, length_seconds,
+         current_filename='filename'):
+    
+    
     df1_columns = df1.columns.tolist()
     df1_list = [eval(i) for i in df1_columns]
     print("Modified 'df1' list", df1.shape, ":", df1_list)
@@ -19,56 +22,33 @@ def main(df1, df2, source_name, highest_frame, framerate, length_seconds):
     df2_list = [eval(i) for i in df2_columns]
     print("Modified 'df2' list", df2.shape, ":", df2_list)
 
+
+    ##---- plot
+    import segment_plot
+    segment_plot.plot_segment_with_points(highest_frame, df1_list, df2_list,
+                                          saveimage=True,
+                                          filepath='json/'+current_filename)
+
+    #----
+    import pair_sorting
+
+    (tupples_list, overlap_forward, overlap_backward, dropped_forwardcuts, dropped_backwardcuts) = pair_sorting.main(df1_list, df2_list)
+    # exit()
+
     ##---- Checkup
-    """ This is just for safety.
-        If backcuts are more numerous,
-        the process stops.
-    """
-    if len(df2_list) > len(df1_list):
-        print("UNEXPECTED: cutsb are more numerous than cutsf!")
-        exit()
     
-    ##---- Loop to pair up backward and forwards cuts
-    item_list1 = 0  # start by first elements
-    item_list2 = 0
-    tupples_list = []
-    dropped_forwardcuts = []
-    dropped_backwardcuts = []
-    
-    while item_list2 < len(df2_list):
-        print("debug25okt>>","item_list2:",item_list2,"len(df2_list):",len(df2_list))
-        print("item_list1 =", item_list1, "(", len(df1_list), ")",
-              "item_list2 =", item_list2, "(", len(df2_list), ")",)
-        
-        item_left = df2_list[item_list2]
-        print("looking at item",item_list1, "from list 1 (df1)" )
-        item_right = df1_list[item_list1]
-
-        if item_left <= item_right:
-            item_tuple = (item_left, item_right)
-            print("Tuple:", item_tuple)
-            tupples_list.append(item_tuple)
-            item_list2 = item_list2 + 1
-        else:
-            dropped_forwardcuts.append(df1_list[item_list1])
-        
-        if item_list1 < (len(df1_list)-1):
-            item_list1 = item_list1 + 1
-        else:
-            print("debug25okt>>","list length is",len(df2_list), "requested index is:",item_list2)
-            if item_list2 < len(df2_list):                
-                dropped_backwardcuts.append(df2_list[item_list2])
-            break
-        
-        # print("check this out", df2_list[item_list2])
-        # item_list2 = item_list2 + 1
-
-    print("List of dropped forward cuts:", dropped_forwardcuts)
     print("List of tuples:", tupples_list)
+    print("List of 'lonely' forward cuts:", dropped_forwardcuts)
+    print("List of 'lonely' backward cuts:", dropped_backwardcuts)
+
+    print("List of overlapping forward cuts:", overlap_forward)
+    print("List of overlapping backward cuts:", overlap_backward)
     
     cuts_dictionary = {
         "source": source_name,
         "tuples": tupples_list,
+        "overlap_f": overlap_forward,
+        "overlap_b": overlap_backward,
         "dropped_f": dropped_forwardcuts,
         "dropped_b": dropped_backwardcuts,
         "highest_frame": highest_frame, 

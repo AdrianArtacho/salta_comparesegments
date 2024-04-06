@@ -5,47 +5,84 @@ import gui_abstractions.gui_framerate as gui_framerate
 import gui_abstractions.gui_browse as gui_browse
 import comparesegments_cmd
 
-verbose = False
 
-selected_file_path = gui_browse.main(params_title='Select one file in the directory to be processed...',
-                        params_initbrowser='input/',
-                        params_extensions='',)
 
-directory_to_search = os.path.dirname(selected_file_path)
-print("The directory path is:", directory_to_search)
-# exit()
-
-# Ensure the user selected a folder
-if not directory_to_search:
-    print("No folder was selected. Exiting script.")
-else:
-    # Find all files in the directory ending with 'cutsf.csv'
-    cutsf_files = [os.path.join(directory_to_search, f) for f in os.listdir(directory_to_search) if f.endswith('cutsf.csv')]
+def main(directory_to_search='',
+         verbose=False,
+         highest_frame='',
+         length_seconds='',
+         source_framerate='',
+         framerate_rounded=''):
     
-    # Check if no files were found
-    if not cutsf_files:
-        print("No files ending with 'cutsf.csv' were found in the selected folder.")
+    if directory_to_search == '':
+        selected_file_path = gui_browse.main(params_title='Select one file in the directory to be processed...',
+                                params_initbrowser='input/',
+                                params_extensions='',)
+
+        print(selected_file_path)
+
+        directory_to_search = os.path.dirname(selected_file_path)
     else:
-        # Loop through each file and process it
-        # Assuming the rest of the script stays the same, including user dialogs
-        dialog = msgbox("Choose the original .csv file to extract highest frame", "Highest frame", "(spacebar)")
-        highest_frame = gui_lastframe.main('whatever')  # E.g. 4068
-        if verbose:
-            print("highest_frame (arg2):", highest_frame)
+        directory_to_search = directory_to_search
+    
+    print("The directory path is:", directory_to_search)
+    # exit()
 
-        (length_seconds, source_framerate, framerate_rounded) = gui_framerate.main(highest_frame)
+    # Ensure the user selected a folder
+    if not directory_to_search:
+        print("No folder was selected. Exiting script.")
+    else:
+        # Find all files in the directory ending with 'cutsf.csv'
+        cutsf_files = [os.path.join(directory_to_search, f) for f in os.listdir(directory_to_search) if f.endswith('cutsf.csv')]
+        
+        # Check if no files were found
+        if not cutsf_files:
+            print("No files ending with 'cutsf.csv' were found in the selected folder.")
+        else:
+            
 
-        if verbose:
-            print("length_seconds (arg3):", length_seconds)
-            print("source_framerate (arg4):", source_framerate)
-            print("framerate_rounded (arg5):", framerate_rounded)
-
-        for path_cutsf in cutsf_files:
-            print("Processing file:", path_cutsf)
-
+            # If no values are provided via command, ask the user
+            if highest_frame == '':
+                print("no highest_frame provided")
+                msgbox("Choose the original .csv file to extract highest frame", "Highest frame", "(spacebar)")
+                highest_frame = gui_lastframe.main('whatever')  # E.g. 4068
+            else:
+                # print("highest_frame provided:", highest_frame)
+                highest_frame = highest_frame
+            
             if verbose:
-                print("CMD:")
-                print("python", "comparesegments_cmd.py", path_cutsf, highest_frame, length_seconds, source_framerate, framerate_rounded)
+                print("highest_frame (arg2):", highest_frame)
 
-            process_return = comparesegments_cmd.main([path_cutsf, highest_frame, length_seconds, source_framerate, framerate_rounded])
-            print(process_return)
+            # exit()
+            if length_seconds == '':
+                (length_seconds, source_framerate, framerate_rounded) = gui_framerate.main(highest_frame)
+            else:
+                length_seconds = length_seconds
+                source_framerate = source_framerate
+                framerate_rounded = framerate_rounded
+
+            # exit()
+            if verbose:
+                print("length_seconds (arg3):", length_seconds)
+                print("source_framerate (arg4):", source_framerate)
+                print("framerate_rounded (arg5):", framerate_rounded)
+
+            # Loop through each file and process it
+            for path_cutsf in cutsf_files:
+                print("Processing file:", path_cutsf)
+
+                if verbose:
+                    print("CMD:")
+                    print("python", "comparesegments_cmd.py", path_cutsf, highest_frame, length_seconds, source_framerate, framerate_rounded)
+
+                process_return = comparesegments_cmd.main([path_cutsf, highest_frame, length_seconds, source_framerate, framerate_rounded])
+                print(process_return)
+
+if __name__ == '__main__':
+    # main(directory_to_search="/Users/artacho/Work/Dissertation/CODE/salta/comparesegments/input/exp5b_audio/ee",
+    #      highest_frame=4068, #4068
+    #      length_seconds=136, #136
+    #      source_framerate=29.91176470588235,
+    #      framerate_rounded=30,
+    #      verbose=True) 
+    main()

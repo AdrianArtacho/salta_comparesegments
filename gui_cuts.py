@@ -1,11 +1,11 @@
 #!/usr/bin/env python
-import easygui
+# import easygui
 from easygui import *
 # import sys
 import gui_abstractions.gui_choosefile as gui_choosefile
 import gui_abstractions.gui_menu as gui_menu
 
-def main(browse_warning):
+def main(browse_warning=False):
     if browse_warning:
         # Messagebox
         message = "Select the .CSV file (..._cutsf.csv) to import."
@@ -36,5 +36,5 @@ def main(browse_warning):
 
 
 if __name__ == '__main__':
-    browse_warning = False
-    main(browse_warning)
+    # browse_warning = False
+    main(browse_warning=False)

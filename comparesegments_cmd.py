@@ -7,10 +7,10 @@ import pandas as pd
 from pathlib import Path
 import faulthandler
 import matplotlib.pyplot as pyplot
-import time
-import math
+# import time
+# import math
 import sys
-import horizontal
+# import horizontal
 
 verbose = False
 
@@ -56,15 +56,15 @@ def main(*args):
     ##--------- options
     browse_warning = False
     Browsing = True
-    Count_Total_Rows = False
-    Plot_Frames = True
-    horizontal_warning = True
-    Plot_horizontal = True
-    return_gaps = False
+    # Count_Total_Rows = False
+    # Plot_Frames = True
+    # horizontal_warning = True
+    # Plot_horizontal = True
+    # return_gaps = False
     # Plot_Seconds = False
     # framerate = 33 # default
-    custom_framerate = True # DEFAULT True
-    length_in_seconds = 208 # Depending on the PIECE!!!
+    # custom_framerate = True # DEFAULT True
+    # length_in_seconds = 208 # Depending on the PIECE!!!
     ##-----------
 
 
@@ -89,7 +89,7 @@ def main(*args):
     else:
         print("called from another script!")
         Browsing = False
-        custom_framerate = False
+        # custom_framerate = False
         # length_in_seconds = float(args[1])    AAB
         # Plot_horizontal = True     # will be plotted in the end   AAB
         # return_gaps = False   AAB
@@ -100,8 +100,8 @@ def main(*args):
     # Dialog to choose cutsf.csv
     if Browsing:
         import gui_cuts
-        path_cutsf = gui_cuts.main(browse_warning)
-        exit()
+        path_cutsf = gui_cuts.main(browse_warning=browse_warning)
+        # exit()
         if path_cutsf == None:
             path_cutsf = True
             #default value if the dialog is closed prematurely
@@ -188,9 +188,11 @@ def main(*args):
                     print("length_seconds", length_seconds)
                     print("framerate_rounded", framerate_rounded)   # E.g. 30 (Mediapipe)
 
+
                 ##---- Export values as DICT
                 import json_cuts
-                json_cuts.main(df1, df2, source_name, highest_frame, framerate_rounded, length_seconds)
+                json_cuts.main(df1, df2, source_name, highest_frame, framerate_rounded, length_seconds,
+                               current_filename=source_name)
 
     except pd.errors.EmptyDataError:
         print("No data in CSV file.")
