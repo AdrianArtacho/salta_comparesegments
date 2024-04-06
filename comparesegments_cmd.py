@@ -12,7 +12,7 @@ import math
 import sys
 import horizontal
 
-verbose = True
+verbose = False
 
 def sorted_gaps(list):
     """ This function takes the sorted list of values,
@@ -134,7 +134,8 @@ def main(*args):
             splitting_cutsf = Path(path_cutsf)
             splitting_stem = splitting_cutsf.stem
             source_name = splitting_stem[:-1]
-            print("source_name:", source_name)
+            if verbose:
+                print("source_name:", source_name)
             
             # Finding the name for the cutsb file
             new_stem_b = splitting_stem[:-1] + 'b.csv'
