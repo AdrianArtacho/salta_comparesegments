@@ -4,11 +4,18 @@
 Args:
     df1 (from cutsf.csv)
     df2 (from cutsb.csv)
+    source_name (apparently the name of the file without f/b in the end)
+    highest_frame
+    framerate
+    length_seconds
 
 Returns:
     JSON file
 """
 import json 
+import segment_plot 
+import pair_sorting
+import feat_name_info
 
 def main(df1, df2, source_name, highest_frame, framerate, length_seconds,
          current_filename='filename'):
@@ -23,14 +30,14 @@ def main(df1, df2, source_name, highest_frame, framerate, length_seconds,
     print("Modified 'df2' list", df2.shape, ":", df2_list)
 
 
-    ##---- plot
-    import segment_plot
+    ##---- THIS DISPLAYS (AND SAVES IN /OUTPUT) A PLOT OF THE CURRENT CUTS
+    # import segment_plot 
     segment_plot.plot_segment_with_points(highest_frame, df1_list, df2_list,
                                           saveimage=True,
                                           filepath='json/'+current_filename)
 
-    #----
-    import pair_sorting
+    #---- DOES THE CUT SORTING MAGIC ACCORDING TO TUPLES/OVERLAP/LONELY LOGIC
+    # import pair_sorting
 
     (tupples_list, overlap_forward, overlap_backward, dropped_forwardcuts, dropped_backwardcuts) = pair_sorting.main(df1_list, df2_list)
     # exit()
@@ -43,17 +50,26 @@ def main(df1, df2, source_name, highest_frame, framerate, length_seconds,
 
     print("List of overlapping forward cuts:", overlap_forward)
     print("List of overlapping backward cuts:", overlap_backward)
+
+    ## PARSE NAME (from audio features) TO EXTRACT FEATURE NAME...
+    print("source_name:", source_name)
+    name_string, feature_string, float_value, last_word = feat_name_info.main(source_name)
+    print(name_string, feature_string, float_value, last_word)
+    # exit()
+
+    ## ...AND RELATIVE WEIGHT
     
     cuts_dictionary = {
-        "source": source_name,
+        "source": name_string+"_"+feature_string,
         "tuples": tupples_list,
         "overlap_f": overlap_forward,
         "overlap_b": overlap_backward,
         "dropped_f": dropped_forwardcuts,
         "dropped_b": dropped_backwardcuts,
         "highest_frame": highest_frame, 
-         "length_seconds": length_seconds,
-        "framerate": framerate # rounded
+        "length_seconds": length_seconds,
+        "framerate": framerate, # rounded
+        "relweight": float_value
     }
 
     filepath = "json/"+ source_name + ".json"

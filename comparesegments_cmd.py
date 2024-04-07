@@ -112,8 +112,7 @@ def main(*args):
         print("Cutsf file chosen:", path_cutsf)
 
     
-    # df1 = pd.read_csv(path_cutsf)
-
+    ## READ cutsf ONTO DATAFRAME
     try:
         df1 = pd.read_csv(path_cutsf)
         # if df1.empty:
@@ -133,7 +132,7 @@ def main(*args):
             # Extracting source_name from path stem
             splitting_cutsf = Path(path_cutsf)
             splitting_stem = splitting_cutsf.stem
-            source_name = splitting_stem[:-1]
+            source_name = splitting_stem[:-1]       #source_name seems to be the file name without f/b as last character
             if verbose:
                 print("source_name:", source_name)
             
@@ -158,7 +157,7 @@ def main(*args):
 
 
 
-            # Read 'cutsb' onto a dataframe
+            ## READ 'cutsb' ONTO A DATAFRAME
             df2 = pd.read_csv(path_cutsb)
             if df2.columns.size == 0:
                 print("The CSV2 file has no columns.")

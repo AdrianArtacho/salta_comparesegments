@@ -14,6 +14,7 @@ def main(directory_to_search='',
          source_framerate='',
          framerate_rounded=''):
     
+    ## SELECT DIRECTORY TO SEARCH FOR CUTSf/b FILES
     if directory_to_search == '':
         selected_file_path = gui_browse.main(params_title='Select one file in the directory to be processed...',
                                 params_initbrowser='input/',
@@ -28,6 +29,7 @@ def main(directory_to_search='',
     print("The directory path is:", directory_to_search)
     # exit()
 
+    ## FIND 'CUTSF' FILES
     # Ensure the user selected a folder
     if not directory_to_search:
         print("No folder was selected. Exiting script.")
@@ -41,7 +43,7 @@ def main(directory_to_search='',
         else:
             
 
-            # If no values are provided via command, ask the user
+            # If no values are provided via command, ask the user to locate origina CSV file
             if highest_frame == '':
                 print("no highest_frame provided")
                 msgbox("Choose the original .csv file to extract highest frame", "Highest frame", "(spacebar)")
@@ -53,7 +55,6 @@ def main(directory_to_search='',
             if verbose:
                 print("highest_frame (arg2):", highest_frame)
 
-            # exit()
             if length_seconds == '':
                 (length_seconds, source_framerate, framerate_rounded) = gui_framerate.main(highest_frame)
             else:
@@ -61,13 +62,12 @@ def main(directory_to_search='',
                 source_framerate = source_framerate
                 framerate_rounded = framerate_rounded
 
-            # exit()
             if verbose:
                 print("length_seconds (arg3):", length_seconds)
                 print("source_framerate (arg4):", source_framerate)
                 print("framerate_rounded (arg5):", framerate_rounded)
 
-            # Loop through each file and process it
+            ## LOOP THROUGH ALL FILES AND PROCESS THEM
             for path_cutsf in cutsf_files:
                 print("Processing file:", path_cutsf)
 
