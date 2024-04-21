@@ -48,7 +48,7 @@ The updated version of the script (`comparesegments_cmd.py`) can distinguish bet
 python comparesegments_cmd.py input/exp5_crop-L_S16_ts_cutsf.csv 4068 136.0 29.91176470588235 30 
 ```
 
-You may process a bunch of `cutsf.csv` and  `cutsb.csv` by using the batch command:
+You may process a bunch of `cutsf.csv` and  `cutsb.csv` by using the `BATCH.py` script:
 
 ```shell
 python BATCH.py
