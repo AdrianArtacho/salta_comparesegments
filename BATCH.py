@@ -1,9 +1,10 @@
 import os
 from easygui import msgbox, diropenbox
 import gui_abstractions.gui_lastframe as gui_lastframe
-import gui_abstractions.gui_framerate as gui_framerate
+import gui_abstractions.gui_framerate_simple as gui_framerate
 import gui_abstractions.gui_browse as gui_browse
 import comparesegments_cmd
+import feat_relnorm
 
 
 
@@ -77,6 +78,9 @@ def main(directory_to_search='',
 
                 process_return = comparesegments_cmd.main([path_cutsf, highest_frame, length_seconds, source_framerate, framerate_rounded])
                 print(process_return)
+
+    print("Choose now the folder, where all .json files were stored, to generate a 'relnorm' value for each of them")
+    # feat_relnorm.main()
 
 if __name__ == '__main__':
     # main(directory_to_search="/Users/artacho/Work/Dissertation/CODE/salta/comparesegments/input/exp5b_audio/ee",

@@ -62,6 +62,16 @@ python BATCH.py
 
 The resulting .json files will be exported to the `json/` folder!
 
+4. In order to generate the `relnorm` value, you must run the script:
+
+```shell
+python feat_relnorm.py
+```
+
+5. Select the folder where the json files where just produced, and that's it!
+
+6. Put all the generated files on a folder with the descriptive name
+
 ---
 
 ## USAGE (old, needs to be fixed)
