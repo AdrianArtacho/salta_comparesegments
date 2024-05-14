@@ -1,7 +1,7 @@
 import os
 import json
 import pandas as pd
-import gui_abstractions.gui_browse as gui_browse
+import gui.gui_browse as gui_browse
 
 
 def main(folder_path=''):

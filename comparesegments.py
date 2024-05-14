@@ -72,7 +72,7 @@ def main(args):
     ## FINISH lIST WITH LAST FRAME
     if Count_Total_Rows:
         ## First, we need to figure out how many rows were in the original file
-        import gui_abstractions.gui_lastframe as gui_lastframe
+        import gui.gui_lastframe as gui_lastframe
         frame_last = gui_lastframe.main('')
         if frame_last == None:
             frame_last = True
@@ -105,7 +105,7 @@ def main(args):
             frame_count = frame_count + 1
 
         if custom_framerate:
-            import gui_abstractions.gui_framerate as gui_framerate
+            import gui.gui_framerate as gui_framerate
             framerate = gui_framerate.main(frame_last)
             if framerate == None:
                 framerate = True

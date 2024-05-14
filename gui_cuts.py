@@ -2,8 +2,8 @@
 # import easygui
 from easygui import *
 # import sys
-import gui_abstractions.gui_choosefile as gui_choosefile
-import gui_abstractions.gui_menu as gui_menu
+import gui.gui_choosefile as gui_choosefile
+import gui.gui_menu as gui_menu
 
 def main(browse_warning=False):
     if browse_warning:

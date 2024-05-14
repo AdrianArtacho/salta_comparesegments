@@ -14,12 +14,12 @@ print("path_cutsf (arg1):", path_cutsf)
 
 # highest_frame = 4068
 dialog = msgbox("Choose the original .csv file to extract highest frame", "Highest frame", "(spacebar)")
-import gui_abstractions.gui_lastframe as gui_lastframe
+import gui.gui_lastframe as gui_lastframe
 highest_frame = gui_lastframe.main('whatever')  # E.g. 4068
 print("highest_frame (arg2):", highest_frame)
 
 
-import gui_abstractions.gui_framerate as gui_framerate
+import gui.gui_framerate as gui_framerate
 (length_seconds, source_framerate, framerate_rounded) = gui_framerate.main(highest_frame)
 
 # length_seconds = 136.0 

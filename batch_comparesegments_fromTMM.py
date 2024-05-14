@@ -1,5 +1,5 @@
 import comparesegments_fromTMM
-import gui_abstractions.gui_choosefile as gui_choosefile
+import gui.gui_choosefile as gui_choosefile
 from easygui import *
 from pathlib import Path
 import horizontal

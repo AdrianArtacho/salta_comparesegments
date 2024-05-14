@@ -1,4 +1,4 @@
-import gui_abstractions.gui_choosefile as gui_choosefile
+import gui.gui_choosefile as gui_choosefile
 import horizontal
 from pathlib import Path
 

@@ -1,6 +1,6 @@
 import pandas as pd
 import matplotlib.pyplot as plt
-import gui_abstractions.gui_choosefile as gui_choosefile
+import gui.gui_choosefile as gui_choosefile
 import sys
 # from easygui import *
 
