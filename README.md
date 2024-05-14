@@ -80,11 +80,11 @@ python feat_relnorm.py
 
 5. A segment graph will be generated:
    
-   ![segments_plot.png](images/segments_plot.png)
+   ![segments_plot.png](doc/images/compare2_segments_plot.png)
 
 6. Answer the horizontal plot dialog (Y/N). If yes, a horizontal plot will be generated:
    
-   ![horizontal_plot](images/horizontal_plot.png)
+   ![horizontal_plot](doc/images/compare1_horizontal_plot.png)
 
 ---
 
