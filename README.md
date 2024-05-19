@@ -60,7 +60,7 @@ python BATCH.py
 
 3. set the length of the sequence
 
-The resulting .json files will be exported to the `json/` folder!
+The resulting .json files will be exported to the `JSON/` folder!
 
 4. In order to generate the `relnorm` value, you must run the script:
 

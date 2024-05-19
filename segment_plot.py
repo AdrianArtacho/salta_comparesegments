@@ -2,7 +2,7 @@ import matplotlib.pyplot as plt
 
 def plot_segment_with_points(highest_frame, df1_list, df2_list,
                              saveimage=True,
-                             filepath='json/image'):
+                             filepath='JSON/image'):
     # Creating the plot
     fig, ax = plt.subplots()
 

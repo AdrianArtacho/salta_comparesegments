@@ -16,8 +16,8 @@ def main(folder_path=''):
     # Step 1: Ask the user to choose which folder to look into
     if folder_path == '':
         selected_file_path = gui_browse.main(params_title='Select one JSON file in the directory to be processed...',
-                                params_initbrowser='json/',
-                                params_extensions='json',)
+                                params_initbrowser='JSON/',
+                                params_extensions='JSON',)
 
         print(selected_file_path)
         # exit()

@@ -34,7 +34,7 @@ def main(df1, df2, source_name, highest_frame, framerate, length_seconds,
     # import segment_plot 
     segment_plot.plot_segment_with_points(highest_frame, df1_list, df2_list,
                                           saveimage=True,
-                                          filepath='json/'+current_filename)
+                                          filepath='JSON/'+current_filename)
 
     #---- DOES THE CUT SORTING MAGIC ACCORDING TO TUPLES/OVERLAP/LONELY LOGIC
     # import pair_sorting
@@ -72,7 +72,7 @@ def main(df1, df2, source_name, highest_frame, framerate, length_seconds,
         "relweight": float_value
     }
 
-    filepath = "json/"+ source_name + ".json"
+    filepath = "JSON/"+ source_name + ".json"
     with open(filepath, "w") as outfile:
         json.dump(cuts_dictionary, outfile)
 
