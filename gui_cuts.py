@@ -19,7 +19,7 @@ def main(browse_warning=False):
 
     # exit()
     # Select input path
-    input_path_options = ['input', '../tmm2python/TMMMatlabCode/MotionSegmentation/OUTPUT']
+    input_path_options = ['INPUT', '../tmm2python/TMMMatlabCode/MotionSegmentation/OUTPUT']
     input_path = gui_menu.main(input_path_options, 
                                "Select where to look for input files", 
                                "Input Path", 

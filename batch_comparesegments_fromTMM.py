@@ -5,7 +5,7 @@ from pathlib import Path
 import horizontal
 
 first_cutsfile = gui_choosefile.main(["Choose the largest numbered (e.g. 33f) file in 'cutsf.csv' folder", 
-                                      "input", 
+                                      "INPUT", 
                                       "f.csv"])
 print("Value returned:", first_cutsfile)
 
@@ -59,7 +59,7 @@ all_gap_lists = {}
 
 n = 1
 while n <= int(provided_number):
-    current_inputfile = 'input/'+series_beforestring+str(n)+series_afterstring+'.csv'
+    current_inputfile = 'INPUT/'+series_beforestring+str(n)+series_afterstring+'.csv'
     print("processing:", current_inputfile)
     gaplist = comparesegments_fromTMM.main(current_inputfile, length_in_seconds)
     listname = str(n)+'f'
@@ -67,7 +67,7 @@ while n <= int(provided_number):
     n = n + 1
 
 # quit()
-# first_cutsfile = '/Users/artacho/Documents/pythonsandbox/SALTA/comparesegments/input/Damiansolo_piped_trs/cutsf.csv'
+# first_cutsfile = '/Users/artacho/Documents/pythonsandbox/SALTA/comparesegments/INPUT/Damiansolo_piped_trs/cutsf.csv'
 # comparesegments_fromTMM.main(first_cutsfile, length_in_seconds)
 print("series finished!")
 

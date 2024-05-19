@@ -8,7 +8,7 @@ if path_cutsf == None:
     path_cutsf = True   #default value if the dialog is closed prematurely
 
 
-# path_cutsf = 'input/exp5_crop-L_S16_ts_cutsf.csv'
+# path_cutsf = 'INPUT/exp5_crop-L_S16_ts_cutsf.csv'
 print("path_cutsf (arg1):", path_cutsf)
 
 
@@ -52,6 +52,6 @@ process_return = comparesegments_cmd.main([path_cutsf,
                                           source_framerate, 
                                           framerate_rounded])
 
-# python comparesegments_cmd.py input/exp5_crop-L_S16_ts_cutsf.csv 4068 136.0 29.91176470588235 30 
+# python comparesegments_cmd.py INPUT/exp5_crop-L_S16_ts_cutsf.csv 4068 136.0 29.91176470588235 30 
 
 print(process_return)

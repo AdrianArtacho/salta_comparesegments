@@ -16,7 +16,7 @@ def main(*args):
         True,           # Save?
         stem_name
     """
-    # Value = gui_choosefile.main(["Cutsf/b folder", "input", "f.csv"])
+    # Value = gui_choosefile.main(["Cutsf/b folder", "INPUT", "f.csv"])
     # print("Value returned:", Value)
     print("args:", args)
 

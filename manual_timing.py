@@ -9,7 +9,7 @@ def timestring(string):
     return secs
 
 timings_file = gui_choosefile.main(["Choose .txt file", 
-                                      "input/timings", 
+                                      "INPUT/timings", 
                                       ".txt"])
 
 values_in_seconds = []

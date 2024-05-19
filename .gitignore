@@ -54,8 +54,8 @@ Thumbs.db
 # Exclude wip folder
 wip/
 
-# Exclude large input/inter/output files
-input/*
+# Exclude large INPUT/inter/output files
+INPUT/*
 output/*
 inter/*
 json/*

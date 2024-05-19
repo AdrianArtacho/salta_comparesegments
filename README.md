@@ -45,7 +45,7 @@ The updated version of the script (`comparesegments_cmd.py`) can distinguish bet
 [4] <framerate_rounded>
 
 # Example:
-python comparesegments_cmd.py input/exp5_crop-L_S16_ts_cutsf.csv 4068 136.0 29.91176470588235 30 
+python comparesegments_cmd.py INPUT/exp5_crop-L_S16_ts_cutsf.csv 4068 136.0 29.91176470588235 30 
 ```
 
 You may process a bunch of `cutsf.csv` and  `cutsb.csv` by using the `BATCH.py` script:
@@ -90,7 +90,7 @@ python feat_relnorm.py
 
 ### Manual data entry
 
-You may use the script `manual_timing.py` to process manually entered segments (stored in the `input/timings/` folder) and generate a horizontal plot.
+You may use the script `manual_timing.py` to process manually entered segments (stored in the `INPUT/timings/` folder) and generate a horizontal plot.
 
 1. Launch script
    
@@ -98,7 +98,7 @@ You may use the script `manual_timing.py` to process manually entered segments (
    python manual_timing.py
    ```
 
-2. Hit `TAB` to view the available files in `input/timings/`
+2. Hit `TAB` to view the available files in `INPUT/timings/`
 
 3. Select one, and click enter.
 

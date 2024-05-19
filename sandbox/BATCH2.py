@@ -26,7 +26,7 @@ def main(directory_to_search='',
     ## SELECT DIRECTORY TO SEARCH FOR CUTSf/b FILES
     if directory_to_search == '':
         selected_file_path = gui_browse.main(params_title='Select one file in the directory to be processed...',
-                                params_initbrowser='input/',
+                                params_initbrowser='INPUT/',
                                 params_extensions='',
                                 size=(40,20),
                                 verbose=True)
