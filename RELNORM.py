@@ -13,7 +13,7 @@ def main(verbose=False):
         print("png_files", png_files)
         print("path_parts", path_parts)
 
-
+    # exit()
     new_folder_name = gui_enterstring.main("text_explanation", "text_enter", "text_window", 
          font = ("Arial", 16), default_text=path_parts[0], 
          verbose=False)
