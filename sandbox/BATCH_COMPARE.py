@@ -1,4 +1,4 @@
-import BATCH2
+import sandbox.BATCH2 as BATCH2
 import feat_relnorm
 import subprocess
 import time

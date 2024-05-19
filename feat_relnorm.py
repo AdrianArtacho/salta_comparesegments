@@ -4,6 +4,13 @@ import pandas as pd
 import gui.gui_browse as gui_browse
 
 
+def extract_path_beginning(json_files, verbose=False):
+    example_json_path = json_files[0]
+    if verbose:
+        print(example_json_path)
+    example_path_parts = example_json_path.split('_')
+    return example_path_parts
+
 def main(folder_path=''):
     
     # Step 1: Ask the user to choose which folder to look into
@@ -13,6 +20,7 @@ def main(folder_path=''):
                                 params_extensions='json',)
 
         print(selected_file_path)
+        # exit()
 
         folder_path = os.path.dirname(selected_file_path)
     else:
@@ -66,7 +74,9 @@ def main(folder_path=''):
 
         png_files = [f for f in os.listdir(folder_path) if f.endswith('.png')]
 
-        return folder_path, json_files, png_files
+        path_parts = extract_path_beginning(json_files)
+
+        return folder_path, json_files, png_files, path_parts
 
 if __name__ == '__main__':
     main()

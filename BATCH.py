@@ -87,6 +87,7 @@ def main(directory_to_search='',
 
     # print("Choose now the folder, where all .json files were stored, to generate a 'relnorm' value for each of them")
     # feat_relnorm.main()
+    return directory_to_search
 
 if __name__ == '__main__':
     # main(directory_to_search="/Users/artacho/Work/Dissertation/CODE/salta/comparesegments/input/exp5b_audio/ee",
