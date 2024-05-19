@@ -9,20 +9,26 @@ import feat_relnorm
 
 
 def main(directory_to_search='',
-         verbose=False,
+         verbose=True,
          highest_frame='',
          length_seconds='',
          source_framerate='',
          framerate_rounded=''):
     
+    if verbose:
+        print("directory_to_search:", directory_to_search)
+        # exit()
+
     ## SELECT DIRECTORY TO SEARCH FOR CUTSf/b FILES
     if directory_to_search == '':
         selected_file_path = gui_browse.main(params_title='Select one file in the directory to be processed...',
                                 params_initbrowser='input/',
-                                params_extensions='',)
+                                params_extensions='',
+                                size=(40,20),
+                                verbose=True)
 
-        print(selected_file_path)
-
+        print("selected_file_path:", selected_file_path)
+        # exit()
         directory_to_search = os.path.dirname(selected_file_path)
     else:
         directory_to_search = directory_to_search
@@ -79,7 +85,7 @@ def main(directory_to_search='',
                 process_return = comparesegments_cmd.main([path_cutsf, highest_frame, length_seconds, source_framerate, framerate_rounded])
                 print(process_return)
 
-    print("Choose now the folder, where all .json files were stored, to generate a 'relnorm' value for each of them")
+    # print("Choose now the folder, where all .json files were stored, to generate a 'relnorm' value for each of them")
     # feat_relnorm.main()
 
 if __name__ == '__main__':

@@ -64,5 +64,9 @@ def main(folder_path=''):
         print("Normalization and updates are completed.")
         # root.destroy()  # Close the Tkinter instance properly
 
+        png_files = [f for f in os.listdir(folder_path) if f.endswith('.png')]
+
+        return folder_path, json_files, png_files
+
 if __name__ == '__main__':
     main()
