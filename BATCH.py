@@ -5,6 +5,13 @@ import gui.gui_framerate_simple as gui_framerate
 import gui.gui_browse as gui_browse
 import comparesegments_cmd
 import feat_relnorm
+import gui.gui_button as gui_button
+import pyt.paths.copy_folder as copy_folder
+import gui.gui_multiple as gui_multiple
+import pyt.paths.create_folder as create_folder
+import pyt.paths.copy_file as copy_file
+import pyt.paths.delete_file as delete_file
+import gui.gui_enterstring as gui_enterstring
 
 
 
@@ -15,6 +22,42 @@ def main(directory_to_search='',
          source_framerate='',
          framerate_rounded=''):
     
+    gui_options = ("Yes", "No")
+    copy_over_cuts_from_TMM = gui_button.main(gui_options, default_option=0,
+                                              dialog_text="COPY folder from `TMM/OUTPUT/` to `INPUT/`?",
+                                              title="Copy Over Files?")
+    print("returned:", copy_over_cuts_from_TMM)
+    
+    if copy_over_cuts_from_TMM == gui_options[0]:
+        print("There we go!")
+
+        source_folder = "/Users/artacho/Work/Dissertation/CODE/salta/tmm2python/TMMMatlabCode/MotionSegmentation/OUTPUT"
+        wrapping_folder_name = "exp?"
+        destination_folder = "INPUT/"
+
+        entered_string = gui_enterstring.main("text_explanation", "text_enter", "text_window",
+                                              font = ("Arial", 16), default_text=wrapping_folder_name,verbose=False)
+        wrapping_folder_name = entered_string
+        print("wrapping_folder_name", wrapping_folder_name)
+
+        # exit()
+
+        multiple_files = gui_multiple.main(params_title = "Window title", params_text = "Select one or more files:",
+                        params_initbrowser=source_folder, params_extensions = '.csv', verbose=False)
+
+        # CREATE FOLDER IN TMM/OUTPUT/
+        create_folder.main(wrapping_folder_name, local_folder = source_folder) 
+
+        # MOVE FILES ONTO THAT FOLDER
+        for file in multiple_files:
+            copy_file.main(file, destination_folder, wrapping_folder_name) # LOCALLY
+            copy_file.main(file, source_folder, wrapping_folder_name) # in TMM
+            delete_file.main(file)
+
+        # Call the function to copy the folder
+        copy_folder.main(source_folder, destination_folder)
+
+    # exit()
     if verbose:
         print("directory_to_search:", directory_to_search)
         # exit()
