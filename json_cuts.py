@@ -34,7 +34,9 @@ def main(df1, df2, source_name, highest_frame, framerate, length_seconds,
     # import segment_plot 
     segment_plot.plot_segment_with_points(highest_frame, df1_list, df2_list,
                                           saveimage=True,
-                                          filepath='JSON/'+current_filename)
+                                          filepath='JSON/'+current_filename,
+                                          graph_title=current_filename,
+                                          time_length=length_seconds)
 
     #---- DOES THE CUT SORTING MAGIC ACCORDING TO TUPLES/OVERLAP/LONELY LOGIC
     # import pair_sorting
