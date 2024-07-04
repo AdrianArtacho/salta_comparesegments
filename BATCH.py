@@ -96,8 +96,21 @@ def main(directory_to_search='',
             # If no values are provided via command, ask the user to locate origina CSV file
             if highest_frame == '':
                 print("no highest_frame provided")
-                msgbox("Choose the original .csv file to extract highest frame", "Highest frame", "(spacebar)")
-                highest_frame = gui_lastframe.main('whatever')  # E.g. 4068
+                button_options = ["Enter highest frame manually", "Extract higest frame from file."]
+                button_choice = gui_button.main(button_options, 
+                                                default_option=0,
+                                                dialog_text="Select an Option",
+                                                title="Choice")
+                print(button_choice)
+                if button_choice == button_options[0]:   # Enter manually
+                    manual_highest_frame = gui_enterstring.main("Enter highest frame", "Higest frame (Integer)", "Enter manually",
+                                              font = ("Arial", 16), default_text="0",verbose=False)
+                    highest_frame = int(manual_highest_frame)
+                    print("Manually entered highest frame:", highest_frame)
+                else:
+                # exit()
+                    msgbox("Choose the original .csv file to extract highest frame", "Highest frame", "(spacebar)")
+                    highest_frame = gui_lastframe.main('whatever')  # E.g. 4068
             else:
                 # print("highest_frame provided:", highest_frame)
                 highest_frame = highest_frame
