@@ -35,8 +35,8 @@ def main(directory_to_search='',
         wrapping_folder_name = "exp?"
         destination_folder = "INPUT/"
 
-        entered_string = gui_enterstring.main("text_explanation", "text_enter", "text_window",
-                                              font = ("Arial", 16), default_text=wrapping_folder_name,verbose=False)
+        entered_string = gui_enterstring.main("(cuts FeatureCuts)", "Enter set name", "Name this set",
+                                              font = ("Arial", 16), default_text=wrapping_folder_name+"_cuts_?_FeatureCuts",verbose=False)
         wrapping_folder_name = entered_string
         print("wrapping_folder_name", wrapping_folder_name)
 

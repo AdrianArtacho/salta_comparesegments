@@ -46,18 +46,28 @@ def main(folder_path=''):
             with open(os.path.join(folder_path, file), 'r') as json_file:
                 data = json.load(json_file)
                 relweight = data.get("relweight")
+                # print(relweight)
+                # exit()
                 if relweight is not None:
                     data_list.append({"FileName": file, "RelWeight": relweight})
 
         # Create a DataFrame
         df = pd.DataFrame(data_list)
+        # print(df)
+        if df.empty:
+            # print("empty")
+            highest_value = 0
+            lowest_value = 0
+            # Adding a new column 'RelWeight' with all values initialized to 0
+            df['RelWeight'] = 0
+            
+        else:   # Not Empty
+            # Calculate highest and lowest 'relweight' values
+            highest_value = df['RelWeight'].max()
+            lowest_value = df['RelWeight'].min()
 
-        # Calculate highest and lowest 'relweight' values
-        highest_value = df['RelWeight'].max()
-        lowest_value = df['RelWeight'].min()
-
-        # Normalize 'relweight' values and add them as a new column
-        df['NormalizedValue'] = (df['RelWeight'] - lowest_value) / (highest_value - lowest_value)
+            # Normalize 'relweight' values and add them as a new column
+            df['NormalizedValue'] = (df['RelWeight'] - lowest_value) / (highest_value - lowest_value)
 
         # Update the JSON files with the normalized value
         for index, row in df.iterrows():

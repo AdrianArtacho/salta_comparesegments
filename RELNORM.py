@@ -6,6 +6,7 @@ import pyt.paths.delete_file as delete_file
 
 def main(verbose=False):
     folder_path, json_files, png_files, path_parts = feat_relnorm.main()
+    # exit()
     if verbose:
         print("folder_path", folder_path)
         # exit()
@@ -14,8 +15,8 @@ def main(verbose=False):
         print("path_parts", path_parts)
 
     # exit()
-    new_folder_name = gui_enterstring.main("text_explanation", "text_enter", "text_window", 
-         font = ("Arial", 16), default_text=path_parts[0], 
+    new_folder_name = gui_enterstring.main("Enter the name for this JSON Exchange set", "Enter set name:", "JSON Exchange set", 
+         font = ("Arial", 16), default_text=path_parts[0]+"_cuts_?_jsonExchange", 
          verbose=False)
 
     print("new_folder_name", new_folder_name)
