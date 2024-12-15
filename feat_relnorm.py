@@ -1,7 +1,7 @@
 import os
 import json
 import pandas as pd
-import gui.gui_browse as gui_browse
+import gui.gui_browse_t as gui_browse
 
 
 def extract_path_beginning(json_files, verbose=False):

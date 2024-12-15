@@ -2,7 +2,7 @@ import os
 from easygui import msgbox, diropenbox
 import gui.gui_lastframe as gui_lastframe
 import gui.gui_framerate_simple as gui_framerate
-import gui.gui_browse as gui_browse
+import gui.gui_browse_t as gui_browse
 import comparesegments_cmd
 import feat_relnorm
 import subprocess
